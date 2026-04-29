@@ -18,6 +18,7 @@ export function getDevice(deviceId, deviceGroup) {
 export const listUserAccessibleDevices = (user, deviceGroup) => config.devices.map(device => ({
     id: device.id,
     name: device.name?.[user.locale],
+    localized_names: device?.name ?? [],
     type: device?.type ?? 'unknown',
     group: device?.group ?? 'unknown',
     number: device?.number ?? 0,
